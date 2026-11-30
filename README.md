@@ -65,6 +65,13 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-11-30 (images)
+* **Audited every site image** against the real project library (224 photos from the Drive and Facebook sets).
+* Product cards now carry real shots: roof array for panels, an installed inverter with its battery for inverters, and the clean Faraday unit for storage.
+* The 250 kW project photo had the IFIX logo badge and white frame baked in from a social post — cropped out.
+* Files renamed (`web-08p` … `web-11p`, `web-40p`) because Pages and browsers kept serving the old bytes under the old names.
+* Confirmed live: products and projects sections render the new images, no banners or screenshots left in either.
+
 ### 2026-11-30 (evening)
 * **Seasonal page design on Gemini artwork.** Three images generated in Gemini and wired in: wide hero (desktop), portrait hero (phones), and a soft bokeh band behind the offers.
 * Offers band now dark forest-green with the bokeh band; heading and eyebrow recoloured for contrast, the white December card shadowed and centred at 620 px.
