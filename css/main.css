@@ -406,10 +406,16 @@ html[data-theme="ayudha"] .hero::after { background: linear-gradient(100deg,rgba
 html[data-theme="deepavali"] .offers-band { background: linear-gradient(180deg,#fdf1f5 0%,#ffffff 78%); }
 html[data-theme="deepavali"] .offer-ribbon { background: var(--fest-accent); color: #3a1220; }
 html[data-theme="deepavali"] .hero::before { background-image: url('../images/theme/ayudha-hero.jpg'); background-position: center 62%; opacity: .92; filter: hue-rotate(-24deg) saturate(1.15); }
-html[data-theme="christmas"] .offers-band { background: linear-gradient(180deg,#f0fbf3 0%,#ffffff 78%); }
-html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero-phone.jpg'); background-size: cover; background-position: center 78%; opacity: 1; }
-html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,rgba(4,4,6,.92) 0%,rgba(4,4,6,.55) 42%,rgba(4,4,6,0) 100%), linear-gradient(0deg,rgba(4,4,6,.72) 0%,rgba(4,4,6,0) 26%); }
-@media (max-width: 720px) { html[data-theme="christmas"] .hero::before { background-position: center 62%; } }
+html[data-theme="christmas"] .offers-band {
+  background: linear-gradient(180deg, rgba(5,24,16,.88) 0%, rgba(5,24,16,.94) 100%),
+              url('../images/theme/xmas-band.jpg') center/cover no-repeat;
+}
+html[data-theme="christmas"] .offers-band h2 { color: #f2fbf5; }
+html[data-theme="christmas"] .offers-band .head p { color: #c9dbcf; }
+html[data-theme="christmas"] .offers-band .eyebrow { color: #f0b25a; }
+html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero.jpg'); background-size: cover; background-position: center 62%; opacity: 1; }
+html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,rgba(3,10,8,.92) 0%,rgba(3,10,8,.55) 42%,rgba(3,10,8,0) 100%), linear-gradient(0deg,rgba(3,10,8,.75) 0%,rgba(3,10,8,0) 30%); }
+@media (max-width: 720px) { html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero-phone.jpg'); background-position: center 78%; } }
 
 /* ── Current Offers ── */
 .offers-band { background: linear-gradient(180deg,#fff6e9 0%,#ffffff 78%); }
