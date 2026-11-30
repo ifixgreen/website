@@ -413,6 +413,10 @@ html[data-theme="christmas"] .offers-band {
 html[data-theme="christmas"] .offers-band h2 { color: #f2fbf5; }
 html[data-theme="christmas"] .offers-band .head p { color: #c9dbcf; }
 html[data-theme="christmas"] .offers-band .eyebrow { color: #f0b25a; }
+.december-card { max-width: 620px; margin: 34px auto 0; }
+.december-card .card { box-shadow: 0 26px 70px rgba(0,0,0,.42); border: none; }
+.december-card .tag { display: inline-block; background: #fdf0dc; color: #a35b00; border: 1px solid #f3d9b4;
+  border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; letter-spacing: .3px; margin: 12px 0 6px; }
 html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero.jpg'); background-size: cover; background-position: center 62%; opacity: 1; }
 html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,rgba(3,10,8,.92) 0%,rgba(3,10,8,.55) 42%,rgba(3,10,8,0) 100%), linear-gradient(0deg,rgba(3,10,8,.75) 0%,rgba(3,10,8,0) 30%); }
 @media (max-width: 720px) { html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero-phone.jpg'); background-position: center 78%; } }
