@@ -65,6 +65,13 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-11-29
+* **Weekly figures:** 369 → **356 projects**, 5.0 → **4.9 MW**; 66 completed in 2026 unchanged. Profile rebuilt, Drive file replaced in place.
+* **2022 milestone heading** read 369 above a body saying 92 — back to **92**.
+* **Offers:** the two Black Friday cards came out; **December Special** went in — 5 kW hybrid, Sunways 5 kW inverter, Sunways 16 kWh battery, 8 × JA 650 W (5.2 kW), **Rs. 1,599,000** (was Rs. 1,864,000, save Rs. 265,000), first 5 customers.
+* **Deploy:** the GitHub credential had been emptied overnight; a fresh token restored `/opt/data/home/.git-credentials` (mode 600) and the commits pushed.
+* Verified live: 356 / 4.9 on the counters, December card with price and inclusions, no Black Friday text left.
+
 ### 2026-11-28
 * **TikTok Business & Marketing API Access Pack Alignment:**
   * Aligned specifications for integrating TikTok Marketing API on existing IFIX developer app (App ID `7697163022086899732`).
