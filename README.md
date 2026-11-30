@@ -65,6 +65,13 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-11-30 (evening)
+* **Seasonal page design on Gemini artwork.** Three images generated in Gemini and wired in: wide hero (desktop), portrait hero (phones), and a soft bokeh band behind the offers.
+* Offers band now dark forest-green with the bokeh band; heading and eyebrow recoloured for contrast, the white December card shadowed and centred at 620 px.
+* Card tag (`HYBRID · SINGLE PHASE`) was hidden behind the ribbon by the absolute-positioning default — put back in flow as a pill.
+* Phone hero cropped so the rooftop panels sit in view on first paint.
+* Verified on 1280 px and 390 px: bar, hero, band and card all render as intended.
+
 ### 2026-11-30
 * **Christmas theme live**, ahead of the 15 Dec window at your word: `data-theme="christmas"`, green bar with the Christmas offer line, festive accents on the offers band.
 * **New hero artwork** — a dusk house with rooftop solar and warm lights, generated in Gemini. Portrait crop for phones (`christmas-hero-phone.jpg`), same image framed per width.
