@@ -65,6 +65,17 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-12-01
+* **Self-review pass — seven faults found and fixed:**
+  * Maintenance & Servicing card showed a pump discharging into a paddy drain → now a technician at an inverter.
+  * Battery Storage card showed an inverter box → now the Felicity battery bank.
+  * 250 kW card photo was a soft 806 px crop → replaced with a clean 1280 px array; the 44 kW card now carries a different roof array so the two no longer twin, banner strip cropped off.
+  * Floating WhatsApp pulse ring reached the back-to-top button → ring tightened to 1.30.
+  * Emoji in the festival bar and the project meta chips rendered as empty boxes without an emoji font → all removed, text only.
+  * Missing canonical tag added; `og:image` now points at the 250 kW photo instead of the logo.
+  * Phone hero cropped tighter so the rooftop array and the lit tree show above the fold.
+* Verified live on 1280 px and 390 px; canonical, og:image and the new images read back from the page.
+
 ### 2026-11-30 (images)
 * **Audited every site image** against the real project library (224 photos from the Drive and Facebook sets).
 * Product cards now carry real shots: roof array for panels, an installed inverter with its battery for inverters, and the clean Faraday unit for storage.
