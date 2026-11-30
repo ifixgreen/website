@@ -65,6 +65,12 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-11-30
+* **Christmas theme live**, ahead of the 15 Dec window at your word: `data-theme="christmas"`, green bar with the Christmas offer line, festive accents on the offers band.
+* **New hero artwork** — a dusk house with rooftop solar and warm lights, generated in Gemini. Portrait crop for phones (`christmas-hero-phone.jpg`), same image framed per width.
+* `main.css` and `main.js` carry version tags so theme and counter changes reach phones instead of sitting in cache.
+* Verified: bar renders, hero image loads on phone and desktop, headline readable, no layout clash.
+
 ### 2026-11-29
 * **Weekly figures:** 369 → **356 projects**, 5.0 → **4.9 MW**; 66 completed in 2026 unchanged. Profile rebuilt, Drive file replaced in place.
 * **2022 milestone heading** read 369 above a body saying 92 — back to **92**.
