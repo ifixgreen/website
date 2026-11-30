@@ -409,7 +409,7 @@ html[data-theme="deepavali"] .hero::before { background-image: url('../images/th
 html[data-theme="christmas"] .offers-band { background: linear-gradient(180deg,#f0fbf3 0%,#ffffff 78%); }
 html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero.jpg'); background-position: center 72%; opacity: 1; }
 html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,rgba(4,4,6,.92) 0%,rgba(4,4,6,.55) 42%,rgba(4,4,6,0) 100%), linear-gradient(0deg,rgba(4,4,6,.72) 0%,rgba(4,4,6,0) 26%); }
-@media (max-width: 720px) { html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero-phone.jpg'); background-position: center 70%; } }
+@media (max-width: 720px) { html[data-theme="christmas"] .hero::before { background-image: url('../images/theme/christmas-hero-phone.jpg'); background-position: center 62%; } }
 
 /* ── Current Offers ── */
 .offers-band { background: linear-gradient(180deg,#fff6e9 0%,#ffffff 78%); }
