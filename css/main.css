@@ -366,7 +366,7 @@ footer .f-logo { height: 84px; margin: 0 auto 18px; }
 .wa svg { width: 30px; height: 30px; fill: #fff; }
 .wa:hover { transform: scale(1.08) translateY(-2px); }
 .wa::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(10,10,10,.5); animation: waPulse 2.4s ease-out infinite; }
-@keyframes waPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.65); opacity: 0; } }
+@keyframes waPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.30); opacity: 0; } }
 .to-top {
   position: fixed; right: 16px; bottom: 82px; z-index: 200; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
   background: #0a0a0a; color: #ffffff; border: none; font-size: 1.1rem; font-weight: 700;
