@@ -65,6 +65,15 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-12-02
+* **November 2026 completed projects added to Featured Projects** (staff report: "not showing November completed projects" in IFIX_TECH_SUPPORT):
+  * 20 kW Hybrid — Ceylon Pentecostal Mission church, Eluthoor, Mannar (completed 28 Nov 2026).
+  * 5 kW Hybrid Rooftop — Pandaraweli, Chilawathurai, Mannar (completed 20 Nov 2026).
+  * 1.5 kW Solar Pump — Joseph Vas Nagar, Thoddavelli, Mannar (completed 20 Nov 2026).
+  * 36-Panel Expansion + Battery — Balana Heights, Kadugannawa, Kandy (completed 20 Nov 2026).
+* Rows taken from `PROJECT SUMMARY` (`PROJECT COMPLETED DATE` = November 2026, Status = COMPLETED); photos from each project's `PROJECT COMPLETED PHOTOS` Drive folder, saved as `web-34..37.jpg` at 1600 px.
+* Portrait phone photos were placed whole on the site's light card background rather than cropped; no other card or section was touched.
+
 ### 2026-12-01
 * **Self-review pass — seven faults found and fixed:**
   * Maintenance & Servicing card showed a pump discharging into a paddy drain → now a technician at an inverter.
