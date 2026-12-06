@@ -90,7 +90,7 @@ h1, h2, h3, h4 { font-family: 'Sora', 'Inter', sans-serif; color: var(--ink); li
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ink-900); color: #f5f5f5; }
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -2;
-  background: url('photos/rooftop-array-wide.jpg') center/cover no-repeat;
+  background: url('../images/web/web-40q.jpg') center/cover no-repeat;
   opacity: .5;
 }
 .hero::after {

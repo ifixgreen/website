@@ -17,9 +17,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>document.documentElement.className='js';</script>
-  <link rel="stylesheet" href="css/main.css?v=20261206">
+  <link rel="stylesheet" href="css/main.css?v=20261206-3d">
+  <link rel="stylesheet" href="css/effects-3d.css?v=20261206-3d">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
 <div class="festival-bar"><b>Christmas offer</b> — a quieter bill for the new year · <a href="#offers">see the packages</a> · free site survey</div>
 
   <!-- ═══════ FESTIVAL BAR (theme: data-theme on <html>) ═══════ -->
@@ -34,6 +36,7 @@
         <nav class="nav" aria-label="Main">
           <a href="#about">About</a>
           <a href="#offers">Promotion</a>
+          <a href="#calculator">Calculator</a>
           <a href="#services">Services</a>
           <a href="#products">Products</a>
           <a href="#projects">Projects</a>
@@ -48,6 +51,7 @@
       <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <a href="#about">About</a>
         <a href="#offers">Promotion</a>
+        <a href="#calculator">Calculator</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#projects">Projects</a>
@@ -60,13 +64,53 @@
 
   <!-- ═══════ HERO ═══════ -->
   <section class="hero" id="top">
+    <canvas class="hero-solar-canvas" id="heroSolarCanvas" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <span class="badge"><span class="dot"></span> SLSEA Registered &bull; Since 2019</span>
-      <h1>Powering <em>Sri Lanka</em><br>With Solar Energy</h1>
-      <p>We design, install &amp; maintain cutting-edge solar power systems — on-grid, off-grid &amp; hybrid — delivering sustainable energy solutions across the island.</p>
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-amber">Get Free Survey</a>
-        <a href="#projects" class="btn btn-ghost">View Projects</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge"><span class="dot"></span> SLSEA Registered &bull; Since 2019</span>
+          <h1>Powering <em>Sri Lanka</em><br>With Solar Energy</h1>
+          <p>We design, install &amp; maintain cutting-edge solar power systems — on-grid, off-grid &amp; hybrid — delivering sustainable energy solutions across the island.</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-amber">Get Free Survey</a>
+            <a href="#calculator" class="btn btn-emerald">Size Your System</a>
+            <a href="#projects" class="btn btn-ghost">View Projects</a>
+          </div>
+        </div>
+        <div class="hero-3d-stage" aria-label="Interactive 3D solar array preview">
+          <div class="solar-rig" id="heroSolarRig">
+            <div class="rig-header">
+              <span class="rig-status"><span class="rig-status-dot"></span> 3D Bifacial Array</span>
+              <span class="rig-badge">N-Type · 650W</span>
+            </div>
+            <div class="solar-array-wrap">
+              <div class="solar-array-aura" aria-hidden="true"></div>
+              <div class="hero-three-mount" id="heroThreeMount" aria-hidden="true"></div>
+              <div class="solar-array-deck" aria-hidden="true">
+                <div class="solar-module"></div>
+                <div class="solar-module"></div>
+                <div class="solar-module"></div>
+                <div class="solar-module"></div>
+                <div class="solar-module"></div>
+                <div class="solar-module"></div>
+              </div>
+            </div>
+            <div class="rig-metrics">
+              <div class="rig-metric">
+                <strong id="rigLiveOutput">5.20 kW</strong>
+                <span>Peak Yield</span>
+              </div>
+              <div class="rig-metric">
+                <strong>98.4%</strong>
+                <span>MPPT Eff.</span>
+              </div>
+              <div class="rig-metric">
+                <strong>25 yr</strong>
+                <span>Warranty</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -125,6 +169,122 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ INTERACTIVE SOLAR CONFIGURATOR ═══════ -->
+  <section id="calculator" class="calc-band">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">Interactive 3D Sizing</span>
+        <h2>Solar Savings Configurator</h2>
+        <p>Slide your monthly CEB / LECO electricity bill and pick a system type to preview recommended capacity, LKR savings, and live 3D rooftop panel layout.</p>
+      </div>
+      <div class="calc-shell">
+        <div class="calc-panel reveal">
+          <div class="calc-bill-head">
+            <label for="billSlider" class="calc-label">Monthly Electricity Bill (LKR)</label>
+            <div class="calc-bill-value" id="calcBillValue">Rs. 35,000 <small>/ month</small></div>
+          </div>
+          <div class="calc-slider-wrap">
+            <input type="range" id="billSlider" class="calc-slider" min="10000" max="150000" step="2500" value="35000" aria-label="Monthly electricity bill in Sri Lankan Rupees">
+            <div class="calc-scale">
+              <span>Rs. 10k</span>
+              <span>Rs. 50k</span>
+              <span>Rs. 100k</span>
+              <span>Rs. 150k</span>
+            </div>
+          </div>
+          <div class="calc-presets" aria-label="Quick monthly bill presets">
+            <button type="button" class="calc-preset" data-bill="15000">Rs. 15k</button>
+            <button type="button" class="calc-preset active" data-bill="35000">Rs. 35k</button>
+            <button type="button" class="calc-preset" data-bill="60000">Rs. 60k</button>
+            <button type="button" class="calc-preset" data-bill="100000">Rs. 100k</button>
+          </div>
+
+          <div class="sys-switcher-block">
+            <span class="calc-label" id="sysTypeLabel">System Architecture</span>
+            <div class="sys-switcher" role="radiogroup" aria-labelledby="sysTypeLabel">
+              <button type="button" class="sys-btn" role="radio" aria-checked="false" data-sys="on-grid">
+                On-Grid
+                <small>Daytime Offset</small>
+              </button>
+              <button type="button" class="sys-btn active" role="radio" aria-checked="true" data-sys="hybrid">
+                Hybrid
+                <small>Recommended</small>
+              </button>
+              <button type="button" class="sys-btn" role="radio" aria-checked="false" data-sys="off-grid">
+                Off-Grid
+                <small>100% Independent</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-metrics" aria-live="polite">
+            <div class="calc-metric highlight">
+              <span class="calc-metric-label">Recommended System</span>
+              <b class="calc-metric-val" id="calcKw">5.0 kW</b>
+              <span class="calc-metric-sub" id="calcPanelsSub">8 × 650W N-Type Bifacial Panels</span>
+            </div>
+            <div class="calc-metric savings">
+              <span class="calc-metric-label">Est. Monthly Savings</span>
+              <b class="calc-metric-val" id="calcSavings">Rs. 32,200</b>
+              <span class="calc-metric-sub" id="calcSavingsSub">~92% estimated monthly offset</span>
+            </div>
+            <div class="calc-metric">
+              <span class="calc-metric-label">Est. Payback Period</span>
+              <b class="calc-metric-val" id="calcPayback">4.1 yrs</b>
+              <span class="calc-metric-sub">25-year panel performance warranty</span>
+            </div>
+            <div class="calc-metric">
+              <span class="calc-metric-label">Annual CO&#8322; Offset</span>
+              <b class="calc-metric-val" id="calcCo2">5.3 t/yr</b>
+              <span class="calc-metric-sub" id="calcTreesSub">≈ 239 trees planted / year</span>
+            </div>
+          </div>
+
+          <div class="calc-hardware-note" id="calcHardwareNote">
+            <span>⚡</span><span><strong>Recommended Kit:</strong> Sunways 5 kW Hybrid Inverter + 10 kWh LiFePO4 Battery</span>
+          </div>
+
+          <div class="calc-actions">
+            <button type="button" class="btn btn-amber" id="calcApplyQuote">Use Setup in Quote Form</button>
+            <a href="https://wa.me/94706511656" target="_blank" rel="noopener" class="btn btn-ghost" id="calcWhatsAppQuote">WhatsApp This Estimate</a>
+          </div>
+        </div>
+
+        <div class="calc-visual reveal">
+          <div class="roof-header">
+            <div>
+              <div class="roof-title">Live 3D Rooftop Array</div>
+              <span class="roof-pill" id="roofCountPill">8 × 650W Panels</span>
+            </div>
+            <div class="roof-view-toggle" role="group" aria-label="3D roof camera angle">
+              <button type="button" class="roof-view-btn active" data-view="iso">3D Iso</button>
+              <button type="button" class="roof-view-btn" data-view="top">Top View</button>
+            </div>
+          </div>
+
+          <div class="roof-3d-stage" id="roof3dStage">
+            <div class="roof-sun-orb" aria-hidden="true"></div>
+            <div class="roof-3d-deck">
+              <div class="roof-panel-grid" id="roofPanelGrid" aria-label="Dynamic 3D solar panels"></div>
+            </div>
+          </div>
+
+          <div class="roof-caption">
+            <span id="roofAreaText">Est. roof footprint: <strong>~244 sq.ft</strong> · <strong>Hybrid (Solar + Battery)</strong></span>
+            <span>Free SLSEA site survey</span>
+          </div>
+
+          <div class="energy-flow" id="energyFlow" aria-label="Active system energy flow">
+            <div class="flow-node active" data-node="solar"><b>Solar</b><span>650W N-Type</span></div>
+            <div class="flow-node active" data-node="inverter"><b>Inverter</b><span>Sunways MPPT</span></div>
+            <div class="flow-node active" data-node="battery"><b>Battery</b><span>LiFePO4</span></div>
+            <div class="flow-node active" data-node="home"><b>Home</b><span>24/7 Load</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -215,6 +375,7 @@
     </div>
   </section>
 
+
   <!-- ═══════ PRODUCTS ═══════ -->
   <section id="products">
     <div class="wrap">
@@ -254,6 +415,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- ═══════ PROJECTS ═══════ -->
   <section id="projects" class="section-alt">
@@ -412,6 +574,7 @@
     </div>
   </section>
 
+
   <!-- ═══════ HOW SOLAR WORKS ═══════ -->
   <section id="how-works">
     <div class="wrap">
@@ -452,6 +615,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- ═══════ ROADMAP ═══════ -->
   <section id="roadmap" class="section-alt">
@@ -569,6 +733,7 @@
     </div>
   </section>
 
+
   <!-- ═══════ COVERAGE ═══════ -->
   <section id="coverage" class="section-alt">
     <div class="wrap">
@@ -672,6 +837,7 @@
       <div class="f-links">
         <a href="#about">About</a>
         <a href="#offers">Promotion</a>
+        <a href="#calculator">Calculator</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#projects">Projects</a>
@@ -697,6 +863,8 @@
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.8-4.2-4.9-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.1.1-.1.3-.2.4-.1.2-.3.3-.4.6-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.5 2.5 1.6.3.1.5.1.6-.1.1-.2.5-.7.7-.9.2-.2.3-.2.6-.1.2.1 1.4.7 1.7.8.2.1.4.2.4.3.1.1.1.5-.1 1z"/></svg>
   </a>
 
-  <script src="js/main.js?v=20261122" defer></script>
+  <script src="js/main.js?v=20261206-3d" defer></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js" defer></script>
+  <script src="js/effects-3d.js?v=20261206-3d" defer></script>
 </body>
 </html>

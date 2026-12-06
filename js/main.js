@@ -58,19 +58,34 @@ document.addEventListener('DOMContentLoaded', function() {
     revealEls.forEach(function(el) { el.classList.add('in'); });
   }
 
-  // Animated KPI Counters
+  // Animated KPI Counters (eased rAF with reduced-motion support)
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function formatCounter(val, isInt, dec) {
+    return (isInt ? Math.round(val) : val.toFixed(dec)) + '+';
+  }
   function runCounter(el) {
     var raw = String(el.dataset.target);
     var dec = raw.indexOf('.') > -1 ? 1 : 0;          // "5.0" must read 5.0, never 5
-    var target = parseFloat(raw), cur = 0, step = target / 60, isInt = dec === 0;
-    var t = setInterval(function() {
-      cur += step;
-      if (cur >= target) {
-        cur = target;
-        clearInterval(t);
+    var target = parseFloat(raw), isInt = dec === 0;
+    if (prefersReducedMotion || !window.requestAnimationFrame) {
+      el.textContent = formatCounter(target, isInt, dec);
+      return;
+    }
+    var duration = 1250;
+    var startTime = null;
+    function tick(now) {
+      if (!startTime) startTime = now;
+      var progress = Math.min((now - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var cur = target * eased;
+      el.textContent = formatCounter(cur, isInt, dec);
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = formatCounter(target, isInt, dec);
       }
-      el.textContent = (isInt ? Math.floor(cur) : cur.toFixed(dec)) + '+';
-    }, 22);
+    }
+    window.requestAnimationFrame(tick);
   }
   if ('IntersectionObserver' in window) {
     var cObs = new IntersectionObserver(function(entries) {

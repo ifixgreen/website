@@ -39,9 +39,11 @@ website/
 ├── README.md                                   # Project documentation and work log (this file)
 ├── GEMINI.md                                   # Assistant guidelines & logging rules
 ├── css/
-│   └── main.css                                # Extracted modular styling for public website (hero, cards, forms, animations)
+│   ├── main.css                                # Extracted modular styling for public website (hero, cards, forms, animations)
+│   └── effects-3d.css                          # Modular 3D perspective, glassmorphism, solar array & configurator styles
 ├── js/
-│   └── main.js                                 # Extracted modular client script (mobile menu, calculator, toast, smooth scroll)
+│   ├── main.js                                 # Extracted modular client script (mobile menu, KPI counters, toast, smooth scroll)
+│   └── effects-3d.js                           # Interactive 3D solar array, photon canvas, tilt cards & LKR savings configurator
 ├── images/                                     # Assets, logos, product photos, project galleries
 │   └── logo.png                                # Official iFix Green Solutions logo
 └── .github/
@@ -67,6 +69,11 @@ This website automatically builds and deploys using **GitHub Actions**:
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
 ### 2026-12-06
+* **Stitch 3D Interactive Concept & Modular 3D Website Upgrade:**
+  * Generated a 3D interactive solar landing page concept via Stitch (`projects/2472046851655917800`, screen `4f3aafb6f3e744bdaa54af88ace4ce82`) aligning deep navy (`#0d2438`), emerald (`#0e5a2e` / `#10b981`), and solar-gold (`#f59e0b`) accents with glassmorphic depth.
+  * Added modular 3D styling and interactivity in `css/effects-3d.css` and `js/effects-3d.js`, and wired them into `index.html` and `js/main.js` (with full `prefers-reduced-motion` and `data-theme="christmas"` compatibility): interactive Three.js 2×2 bifacial solar array + golden energy particles with graceful CSS 3D fallback, pointer-reactive HTML5 Canvas photon particle field, 3D perspective tilt + specular glare cards across offers/services/products/projects/why-us, upgraded Interactive Solar Savings & 3D Rooftop Configurator (`LKR 10,000–150,000` slider, `On-Grid / Hybrid / Off-Grid` selector, live kW/savings/payback/CO2, 24-slot 3D rooftop grid with Iso/Top camera toggle, energy flow diagram, quote & WhatsApp handoff), top scroll progress bar, staggered reveals, growth chart tooltips, and eased `requestAnimationFrame` KPI counters.
+  * Fixed the broken hero fallback path at `css/main.css:93` (`url('photos/rooftop-array-wide.jpg')` → `url('../images/web/web-40q.jpg')`), eliminating the missing asset 404.
+  * Verified `node --check` on `js/main.js` and `js/effects-3d.js`, 57/57 local assets resolving cleanly, 9/9 `#` anchors valid, balanced CSS braces, 0 Drone Operations references, and 0 API keys/secrets.
 * **Mandatory `/swarm` Rule & Scope Guardrails:**
   * Updated `website/GEMINI.md` and `Weniton/admin page/GEMINI.md` (Section 4) to require `/swarm` (multi-agent swarm coordination) for all tasks, checks, audits, and development (reminding the user to invoke `/swarm` when inactive), enforce strict exclusion of Drone Operations, and prohibit editing Production Google Apps Script without explicit user approval.
 * **Multi-Agent Swarm Health Audit (Website, Admin Portal & Apps Script):**
