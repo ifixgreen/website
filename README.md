@@ -31,7 +31,8 @@ website/
 ├── terms.html                                  # Terms of Service page
 ├── tiktok-callback.html                        # TikTok OAuth callback handler
 ├── tiktok/
-│   └── callback.html                           # Secondary TikTok OAuth callback path
+│   └── callback/
+│       └── index.html                          # Secondary TikTok OAuth callback path
 ├── tiktok7oWz5OrxFJj6cmvjJ5QBuYZaugctuiZt.txt # TikTok developer verification token 1
 ├── tiktok9fOC1Y7vXgEjjxr3UsyLNI4lEEQwNA15.txt # TikTok developer verification token 2
 ├── CNAME                                       # Custom domain pointer (ifixgreensolutions.lk)
@@ -66,6 +67,11 @@ This website automatically builds and deploys using **GitHub Actions**:
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
 ### 2026-12-06
+* **Mandatory `/swarm` Rule & Scope Guardrails:**
+  * Updated `website/GEMINI.md` and `Weniton/admin page/GEMINI.md` (Section 4) to require `/swarm` (multi-agent swarm coordination) for all tasks, checks, audits, and development (reminding the user to invoke `/swarm` when inactive), enforce strict exclusion of Drone Operations, and prohibit editing Production Google Apps Script without explicit user approval.
+* **Multi-Agent Swarm Health Audit (Website, Admin Portal & Apps Script):**
+  * **Public Website (`website/`)**: Verified `ifixgreensolutions.lk`, `www.ifixgreensolutions.lk`, `/privacy.html`, `/terms.html`, TikTok verification tokens, and OAuth callbacks return HTTP 200 (with `/tiktok/callback` redirecting `301` → `/tiktok/callback/`); corrected `README.md` tree path to `tiktok/callback/index.html`; verified `js/main.js` syntax and 0 Drone Operations references in live site code/assets. Flagged `css/main.css:93` fallback background `url('photos/rooftop-array-wide.jpg')` (missing on disk / live HTTP 404 when un-themed) and legacy 2026-11-19/20 changelog entries in `README.md`.
+  * **Admin Portal (`Weniton/admin page/social-dashboard/`) & Apps Script**: Verified all 9 `js/*.js` modules and inline scripts pass `node --check` and confirmed 0 Drone Operations references in `social-dashboard/`. Confirmed live `admin.ifixgreensolutions.lk/` returns `200`, legacy protected routes (`/admin.html`, `/ops.html`) return `401`, and modularized routes (`/management`, `/accounting`, `/task-board`, etc.) return `404` pending live server deployment. Verified Management Prod/Dev, Accounting Prod, and Task Board Prod GAS endpoints return `302` → Google Sign-In (`access: "ANYONE"` in read-only `Sharon/Management dashboard/appsscript.json`). Noted follow-up items (`hr-vacancy.html` missing nav/CSS, `.status-pending` missing in `hr-vacancy.css`, `ops.html:64` placeholder `#` link, `users.html:26` `#clock-status` missing `data-prefix`, `dev_server.py` trailing-slash handling, `deploy-final.sh` alias parity, and duplicate `work_off_management` macro in `appsscript.json`).
 * **Hero cleaned and figures moved (asked for after the Stitch design review):**
   * the second logo plate inside the hero is gone — the logo now appears once, in the navigation bar;
   * the four figures (366+ / 7+ / 4.9+ / 4+) moved out of the hero photograph onto their own white strip below it, as cards with a navy top rule and tabular numbers;

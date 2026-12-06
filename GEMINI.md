@@ -14,3 +14,9 @@
 
 ### 3. Commit and Push
 - Ensure `README.md` is committed and pushed to GitHub (`main` branch) together with your code changes, ensuring documentation is always in sync across local and remote repositories.
+
+### 4. Always Use `/swarm` (Multi-Agent Swarm Coordination) & Scope Guardrails
+- **Always use `/swarm`** (multi-agent swarm coordination) for all tasks, checks, audits, and development in this project.
+- If a session starts without an active swarm, **remind the user to invoke `/swarm`** before proceeding; whenever `/swarm` is active, coordinate all work through the active swarm.
+- **Strict Scope Exclusion**: Keep Drone Operations strictly excluded from this project and repository.
+- **Production Apps Script Protection**: Never edit Production Google Apps Script projects or deployments without explicit user approval.
