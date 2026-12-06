@@ -69,6 +69,8 @@ This website automatically builds and deploys using **GitHub Actions**:
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
 ### 2026-12-06
+* **Mandatory Preview/Dev Before Production Rule (Rule 5):**
+  * Added `### 5. Always Show Preview or Dev Before Production` to `website/GEMINI.md` and `Weniton/admin page/GEMINI.md`, requiring a Preview (local dev server / staging URL / screenshot) or Dev deployment and explicit user sign-off before applying, deploying, or pushing changes to final Production.
 * **Stitch 3D Interactive Concept & Modular 3D Website Upgrade:**
   * Generated a 3D interactive solar landing page concept via Stitch (`projects/2472046851655917800`, screen `4f3aafb6f3e744bdaa54af88ace4ce82`) aligning deep navy (`#0d2438`), emerald (`#0e5a2e` / `#10b981`), and solar-gold (`#f59e0b`) accents with glassmorphic depth.
   * Added modular 3D styling and interactivity in `css/effects-3d.css` and `js/effects-3d.js`, and wired them into `index.html` and `js/main.js` (with full `prefers-reduced-motion` and `data-theme="christmas"` compatibility): interactive Three.js 2×2 bifacial solar array + golden energy particles with graceful CSS 3D fallback, pointer-reactive HTML5 Canvas photon particle field, 3D perspective tilt + specular glare cards across offers/services/products/projects/why-us, upgraded Interactive Solar Savings & 3D Rooftop Configurator (`LKR 10,000–150,000` slider, `On-Grid / Hybrid / Off-Grid` selector, live kW/savings/payback/CO2, 24-slot 3D rooftop grid with Iso/Top camera toggle, energy flow diagram, quote & WhatsApp handoff), top scroll progress bar, staggered reveals, growth chart tooltips, and eased `requestAnimationFrame` KPI counters.

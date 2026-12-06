@@ -20,3 +20,7 @@
 - If a session starts without an active swarm, **remind the user to invoke `/swarm`** before proceeding; whenever `/swarm` is active, coordinate all work through the active swarm.
 - **Strict Scope Exclusion**: Keep Drone Operations strictly excluded from this project and repository.
 - **Production Apps Script Protection**: Never edit Production Google Apps Script projects or deployments without explicit user approval.
+
+### 5. Always Show Preview or Dev Before Production
+- Never apply, deploy, or push changes directly to final Production without first showing a **Preview** (local dev server / staging URL / screenshot) or **Dev** deployment to the user for review and explicit approval.
+- Wait for the user's explicit sign-off on the Preview/Dev result before publishing, deploying, or pushing to Production (`main` / live site).
