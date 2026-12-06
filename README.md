@@ -65,6 +65,11 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-12-06
+* **Weekly figures:** 356 → **366 projects**, growth note 66 → **68 completed this year**; capacity stays **4.9 MW** (the SAHAYAM pump row typed `1500kW` is a 1.5 kW pump, read at its real size). Profile rebuilt and the Drive file replaced in place.
+* **History node fixed again:** the 2022 milestone heading had been overwritten to the current count by the weekly script — back to **92**, and `apply.py` now only writes the 2026 node.
+* Post-update review on 1280 px and 390 px: counters 366 / 4.9 / 68, roadmap 92 · 259 · 366, December card intact, no broken images or anchors, canonical and og:image present.
+
 ### 2026-12-02
 * **November 2026 completed projects added to Featured Projects** (staff report: "not showing November completed projects" in IFIX_TECH_SUPPORT):
   * 20 kW Hybrid — Ceylon Pentecostal Mission church, Eluthoor, Mannar (completed 28 Nov 2026).
