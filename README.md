@@ -68,6 +68,12 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-12-06 (calculator live)
+* **Solar Savings Configurator promoted to production** from the Drive mirror — bill slider (Rs 10k–150k), on-grid / hybrid / off-grid toggle, recommended capacity and panel count, estimated monthly saving and payback, with the Three.js rooftop array and its CSS-3D fallback.
+* New assets: `css/effects-3d.css` (26 KB), `js/effects-3d.js` (28 KB), both linked from `index.html`.
+* The `/preview/` folder used for the dev check is deleted; the live home page no longer carries any preview path.
+* Verified on the live URL at 1280 px and 390 px.
+
 ### 2026-12-06
 * **Mandatory Preview/Dev Before Production Rule (Rule 5):**
   * Added `### 5. Always Show Preview or Dev Before Production` to `website/GEMINI.md` and `Weniton/admin page/GEMINI.md`, requiring a Preview (local dev server / staging URL / screenshot) or Dev deployment and explicit user sign-off before applying, deploying, or pushing changes to final Production.
