@@ -66,6 +66,12 @@ This website automatically builds and deploys using **GitHub Actions**:
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
 ### 2026-12-06
+* **Hero cleaned and figures moved (asked for after the Stitch design review):**
+  * the second logo plate inside the hero is gone — the logo now appears once, in the navigation bar;
+  * the four figures (366+ / 7+ / 4.9+ / 4+) moved out of the hero photograph onto their own white strip below it, as cards with a navy top rule and tabular numbers;
+  * the trust chips were still drawing emoji glyphs (📅 🔆) that render as empty boxes where no colour-emoji font exists — replaced with inline SVG (check, calendar, sun, bolt, battery), tinted with the accent.
+  * `css/main.css` bumped to `?v=20261206` in the same commit.
+  * Verified live: `stats-band` present, `hero-logo` count 0, css version 20261206, 5 SVG chips; counters settle at 366 / 7 / 4.9 / 4; 42 images all 200, 8 anchors resolve, alt on every image, canonical + og:image present; 1280 px and 390 px both clean.
 * **Weekly figures:** 356 → **366 projects**, growth note 66 → **68 completed this year**; capacity stays **4.9 MW** (the SAHAYAM pump row typed `1500kW` is a 1.5 kW pump, read at its real size). Profile rebuilt and the Drive file replaced in place.
 * **History node fixed again:** the 2022 milestone heading had been overwritten to the current count by the weekly script — back to **92**, and `apply.py` now only writes the 2026 node.
 * Post-update review on 1280 px and 390 px: counters 366 / 4.9 / 68, roadmap 92 · 259 · 366, December card intact, no broken images or anchors, canonical and og:image present.
