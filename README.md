@@ -68,6 +68,11 @@ This website automatically builds and deploys using **GitHub Actions**:
 
 All modifications, additions, and milestones are documented here in reverse chronological order:
 
+### 2026-12-13 (weekly — year-end)
+* **Figures:** 366 → **354** projects, 4.9 → **4.8 MW**, growth note 68 → **69 completed 2026**; the 2022 milestone is untouched.
+* **Offer:** December Special (Sunways, Rs. 1,599,000, was Rs. 1,864,000) replaced by the **Year-End Sale** — 5 kW hybrid single phase, GoodWe 5 kW inverter, GoodWe 16 kWh battery, 8 × JA 650 W bifacial, structure and installation, **Rs. 1,699,000**, first 5 customers. No "was" price exists on the source post, so no save badge is shown.
+* Verified live at 1280 px and 390 px with cache disabled.
+
 ### 2026-12-06 (calculator live)
 * **Solar Savings Configurator promoted to production** from the Drive mirror — bill slider (Rs 10k–150k), on-grid / hybrid / off-grid toggle, recommended capacity and panel count, estimated monthly saving and payback, with the Three.js rooftop array and its CSS-3D fallback.
 * New assets: `css/effects-3d.css` (26 KB), `js/effects-3d.js` (28 KB), both linked from `index.html`.
