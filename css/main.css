@@ -438,7 +438,7 @@ html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,r
 .offer-ribbon {
   display: inline-block; margin: 16px 0 0 16px; background: #f08a24; color: #fff; border-radius: 999px;
   font-size: 9.5px; font-weight: 800; letter-spacing: .7px; padding: 5px 11px; text-transform: uppercase;
-  white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.08); align-self: flex-start;
 }
 .card.offer .card-body { padding-top: 14px; }
 .card.offer .tag { position: static; display: inline-block; margin-bottom: 10px; }
