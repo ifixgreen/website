@@ -1,0 +1,977 @@
+/* ═══════════════════════════════════════════════════════════════════
+   iFix Green Solutions — 3D Visual Effects & Interactive Solar UI
+   Aligned with Stitch 3D Solar design tokens (#0d2438 deep navy,
+   #0e5a2e / #10b981 / #4edea3 emerald, #f59e0b / #ffb95f solar-gold)
+   while preserving seasonal themes & prefers-reduced-motion.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --solar-navy: #0d2438;
+  --solar-deep: #001527;
+  --solar-surface: #092135;
+  --solar-surface-high: #162c40;
+  --solar-emerald-deep: #0e5a2e;
+  --solar-emerald: #10b981;
+  --solar-mint: #4edea3;
+  --solar-emerald-soft: rgba(16, 185, 129, 0.16);
+  --solar-gold: #f59e0b;
+  --solar-gold-bright: #ffb95f;
+  --solar-gold-soft: rgba(245, 158, 11, 0.18);
+  --solar-teal: #2b7a9e;
+  --solar-panel-top: #071d36;
+  --solar-panel-mid: #0e345c;
+  --solar-panel-bot: #041426;
+  --solar-glass-bg: rgba(9, 33, 53, 0.72);
+  --solar-glass-border: rgba(255, 255, 255, 0.14);
+  --scroll-p: 0;
+}
+
+/* ═══════════════ TOP SCROLL PROGRESS BAR ═══════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 999;
+  pointer-events: none;
+  background: rgba(13, 36, 56, 0.14);
+}
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--solar-emerald) 0%, var(--solar-mint) 48%, var(--solar-gold-bright) 100%);
+  box-shadow: 0 0 14px rgba(78, 222, 163, 0.7);
+  will-change: transform;
+}
+
+/* ═══════════════ HERO 3D ENERGY CANVAS & LAYOUT ═══════════════ */
+.hero-solar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, calc(var(--scroll-p) * -18px), 0);
+  will-change: transform;
+}
+.hero .badge {
+  background: rgba(9, 33, 53, 0.68);
+  border-color: rgba(78, 222, 163, 0.36);
+  color: #e6fff5;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.hero .badge .dot {
+  background: var(--solar-mint);
+  box-shadow: 0 0 0 4px rgba(78, 222, 163, 0.28), 0 0 14px rgba(16, 185, 129, 0.8);
+  animation: solarDotPulse 2.6s ease-in-out infinite;
+}
+@keyframes solarDotPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(78, 222, 163, 0.28), 0 0 12px rgba(16, 185, 129, 0.72); }
+  50% { box-shadow: 0 0 0 8px rgba(78, 222, 163, 0.1), 0 0 20px rgba(78, 222, 163, 0.95); }
+}
+.hero h1 em {
+  color: #ffffff;
+  border-bottom: 4px solid var(--solar-gold);
+  text-shadow: 0 6px 28px rgba(245, 158, 11, 0.3);
+}
+.hero-cta .btn-amber {
+  background: linear-gradient(135deg, var(--solar-gold-bright), var(--solar-gold));
+  color: #1c1000;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.62);
+}
+.hero-cta .btn-amber:hover {
+  background: linear-gradient(135deg, #ffd089, var(--solar-gold));
+  color: #1c1000;
+  box-shadow: 0 18px 36px -10px rgba(245, 158, 11, 0.78);
+}
+.hero-cta .btn-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  color: #ecfdf5;
+  border-color: rgba(78, 222, 163, 0.55);
+  backdrop-filter: blur(10px);
+}
+.hero-cta .btn-emerald:hover {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: var(--solar-mint);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════ HERO 3D SOLAR ARRAY SHOWCASE ═══════════════ */
+.hero-3d-stage {
+  perspective: 1200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  transform: translate3d(0, calc(var(--scroll-p) * -28px), 0);
+  will-change: transform;
+}
+.solar-rig {
+  position: relative;
+  width: min(100%, 470px);
+  padding: 20px 20px 22px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(13, 36, 56, 0.78), rgba(0, 21, 39, 0.9));
+  border: 1px solid var(--solar-glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 34px 72px -20px rgba(0, 15, 30, 0.8),
+    0 0 0 1px rgba(78, 222, 163, 0.14);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.4s var(--ease);
+}
+.solar-rig::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--rig-mx, 50%) var(--rig-my, 35%), rgba(255, 185, 95, 0.24), rgba(16, 185, 129, 0.14) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.rig-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  transform: translateZ(24px);
+}
+.rig-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--solar-mint);
+}
+.rig-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--solar-mint);
+  box-shadow: 0 0 10px var(--solar-emerald);
+}
+.rig-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--solar-gold-bright);
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(255, 185, 95, 0.36);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.solar-array-wrap {
+  position: relative;
+  z-index: 2;
+  perspective: 950px;
+  min-height: 230px;
+  padding: 10px 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-three-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+}
+.hero-three-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.solar-array-wrap.has-threejs .hero-three-mount {
+  display: block;
+}
+.solar-array-wrap.has-threejs .solar-array-deck {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.solar-array-aura {
+  position: absolute;
+  inset: 12% 10% 8%;
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.34), rgba(245, 158, 11, 0.18) 52%, transparent 76%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+.solar-array-deck {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #21364b, #092135);
+  border: 1.5px solid rgba(196, 214, 232, 0.36);
+  transform-style: preserve-3d;
+  transform: rotateX(26deg) rotateY(-12deg) rotateZ(3deg);
+  box-shadow:
+    0 18px 34px -10px rgba(0, 0, 0, 0.72),
+    0 7px 0 #051626,
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s var(--ease), opacity 0.3s ease;
+}
+.solar-rig:hover .solar-array-deck {
+  transform: rotateX(22deg) rotateY(-8deg) rotateZ(2deg) translateZ(14px);
+}
+.solar-module {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1.5px solid rgba(203, 213, 225, 0.54);
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, transparent 45%, rgba(78, 222, 163, 0.16) 100%),
+    repeating-linear-gradient(90deg, transparent 0, transparent 22%, rgba(56, 189, 248, 0.22) 22%, rgba(56, 189, 248, 0.22) 24.5%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 30%, rgba(56, 189, 248, 0.16) 30%, rgba(56, 189, 248, 0.16) 33%),
+    linear-gradient(160deg, var(--solar-panel-mid), var(--solar-panel-top) 52%, var(--solar-panel-bot));
+  box-shadow:
+    inset 0 0 10px rgba(56, 189, 248, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.solar-module::after {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 185, 95, 0.2) 54%, transparent 64%);
+  transform: translateX(-65%);
+  animation: solarSheen 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.solar-module:nth-child(2)::after { animation-delay: 0.45s; }
+.solar-module:nth-child(3)::after { animation-delay: 0.9s; }
+.solar-module:nth-child(4)::after { animation-delay: 1.35s; }
+.solar-module:nth-child(5)::after { animation-delay: 1.8s; }
+.solar-module:nth-child(6)::after { animation-delay: 2.25s; }
+.solar-module:hover {
+  transform: translateZ(12px) scale(1.03);
+  border-color: var(--solar-gold-bright);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.44), inset 0 0 12px rgba(78, 222, 163, 0.38);
+}
+@keyframes solarSheen {
+  0%, 70%, 100% { transform: translateX(-75%); opacity: 0; }
+  82% { opacity: 1; }
+  94% { transform: translateX(75%); opacity: 0; }
+}
+
+.rig-metrics {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  transform: translateZ(30px);
+}
+.rig-metric {
+  background: rgba(5, 29, 49, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.rig-metric strong {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.rig-metric:nth-child(1) strong { color: var(--solar-gold-bright); }
+.rig-metric:nth-child(2) strong { color: var(--solar-mint); }
+.rig-metric span {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(207, 229, 255, 0.78);
+  margin-top: 2px;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+  }
+  .solar-rig {
+    padding: 24px 24px 26px;
+  }
+  .solar-array-wrap {
+    min-height: 270px;
+  }
+  .solar-array-deck {
+    gap: 10px;
+    padding: 14px;
+  }
+}
+
+/* ═══════════════ FIGURES STRIP & DECEMBER SPOTLIGHT ═══════════════ */
+.stats-band .stat {
+  position: relative;
+  border-top: 3px solid var(--solar-emerald);
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.32s var(--ease);
+}
+.stats-band .stat:nth-child(2) { border-top-color: var(--solar-navy); }
+.stats-band .stat:nth-child(3) { border-top-color: var(--solar-gold); }
+.stats-band .stat:nth-child(4) { border-top-color: var(--solar-emerald-deep); }
+.stats-band .stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -18px rgba(13, 36, 56, 0.36);
+}
+
+.december-card .card {
+  position: relative;
+  border: 1px solid rgba(255, 185, 95, 0.45);
+  box-shadow: 0 28px 72px -18px rgba(0, 15, 30, 0.56), 0 0 0 1px rgba(16, 185, 129, 0.14);
+}
+.december-card .card::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════ 3D PERSPECTIVE TILT & GLARE CARDS ═══════════════ */
+.tilt-enabled {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.tilt-enabled.is-tilting {
+  transition: transform 0.08s linear, box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 24px 48px -18px rgba(13, 36, 56, 0.32),
+    0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(78, 222, 163, 0.14) 34%,
+    rgba(255, 185, 95, 0.08) 54%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+}
+.tilt-enabled.is-tilting .tilt-glare {
+  opacity: 1;
+}
+.tilt-enabled .card-body {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.22s var(--ease);
+  transform: translate3d(calc(var(--px, 0px) * 0.4), calc(var(--py, 0px) * 0.4), 0);
+}
+.tilt-enabled .tag,
+.tilt-enabled .num,
+.tilt-enabled .offer-ribbon {
+  transition: transform 0.22s var(--ease);
+  transform: translate3d(calc(var(--px, 0px) * 0.85), calc(var(--py, 0px) * 0.85), 0);
+}
+
+/* ═══════════════ INTERACTIVE SOLAR CONFIGURATOR ═══════════════ */
+.calc-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(640px 420px at 8% 12%, rgba(16, 185, 129, 0.16), transparent 64%),
+    radial-gradient(560px 420px at 92% 86%, rgba(255, 185, 95, 0.14), transparent 64%),
+    linear-gradient(165deg, var(--solar-deep) 0%, var(--solar-navy) 54%, #051d31 100%);
+  color: #cfe5ff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.calc-band .eyebrow {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(78, 222, 163, 0.36);
+  color: var(--solar-mint);
+}
+.calc-band .head h2 {
+  color: #ffffff;
+}
+.calc-band .head p {
+  color: #bbcabf;
+}
+
+.calc-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+@media (min-width: 960px) {
+  .calc-shell {
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 28px;
+  }
+}
+
+.calc-panel,
+.calc-visual {
+  background: rgba(9, 33, 53, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 28px 56px -18px rgba(0, 15, 30, 0.82);
+}
+@media (min-width: 760px) {
+  .calc-panel,
+  .calc-visual {
+    padding: 30px;
+  }
+}
+
+.calc-bill-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.calc-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bbcabf;
+}
+.calc-bill-value {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+  font-weight: 800;
+  color: var(--solar-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+.calc-bill-value small {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #bbcabf;
+}
+
+/* Stitch Solar-Gold Range Slider */
+.calc-slider-wrap {
+  position: relative;
+  padding: 8px 0 6px;
+}
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--solar-emerald) 0%,
+    var(--solar-gold-bright) var(--slider-pct, 18%),
+    rgba(33, 54, 75, 0.92) var(--slider-pct, 18%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--solar-gold-bright);
+  border: 3px solid var(--solar-deep);
+  box-shadow: 0 0 18px rgba(255, 185, 95, 0.72);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.calc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 24px rgba(255, 185, 95, 0.9);
+}
+.calc-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--solar-gold-bright);
+  border: 3px solid var(--solar-deep);
+  box-shadow: 0 0 18px rgba(255, 185, 95, 0.72);
+  cursor: pointer;
+}
+.calc-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #bbcabf;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.calc-preset {
+  background: rgba(5, 29, 49, 0.85);
+  border: 1px solid rgba(60, 74, 66, 0.7);
+  color: #cfe5ff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.calc-preset:hover,
+.calc-preset.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--solar-mint);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* System Type Switcher */
+.sys-switcher-block {
+  margin-top: 22px;
+}
+.sys-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(0, 15, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sys-btn {
+  position: relative;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bbcabf;
+  border-radius: 12px;
+  padding: 11px 8px;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.sys-btn small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+.sys-btn.active {
+  background: linear-gradient(135deg, var(--solar-emerald), var(--solar-emerald-deep));
+  border-color: var(--solar-mint);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(16, 185, 129, 0.72);
+}
+.sys-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+/* Live KPI Output Grid */
+.calc-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.calc-metric {
+  background: rgba(5, 29, 49, 0.88);
+  border: 1px solid rgba(60, 74, 66, 0.55);
+  border-radius: 16px;
+  padding: 15px 16px;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.calc-metric:hover {
+  border-color: rgba(78, 222, 163, 0.48);
+  transform: translateY(-2px);
+}
+.calc-metric-label {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #bbcabf;
+}
+.calc-metric-val {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 5px 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+.calc-metric.highlight .calc-metric-val { color: var(--solar-mint); }
+.calc-metric.savings .calc-metric-val { color: var(--solar-gold-bright); }
+.calc-metric-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: #bbcabf;
+}
+
+.calc-hardware-note {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(14, 90, 46, 0.36);
+  border: 1px solid rgba(78, 222, 163, 0.34);
+  font-size: 0.83rem;
+  color: #d1fae5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.calc-hardware-note strong {
+  color: #ffffff;
+}
+
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.calc-actions .btn {
+  flex: 1 1 190px;
+}
+.calc-actions .btn-amber {
+  background: linear-gradient(135deg, var(--solar-gold-bright), var(--solar-gold));
+  color: #1c1000;
+  border-color: transparent;
+  font-weight: 700;
+}
+.calc-actions .btn-amber:hover {
+  background: linear-gradient(135deg, #ffd089, var(--solar-gold));
+}
+
+/* ═══════════════ LIVE 3D ROOFTOP VISUALIZER (24-SLOT GRID) ═══════════════ */
+.calc-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.roof-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.roof-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.roof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(78, 222, 163, 0.36);
+  color: var(--solar-mint);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.roof-view-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 15, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.roof-view-btn {
+  border: 0;
+  background: transparent;
+  color: #bbcabf;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.roof-view-btn.active {
+  background: var(--solar-emerald);
+  color: #002113;
+}
+
+.roof-3d-stage {
+  position: relative;
+  min-height: 292px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1050px;
+  padding: 20px 10px;
+  border-radius: 18px;
+  background:
+    radial-gradient(280px circle at 50% 42%, rgba(16, 185, 129, 0.2), transparent 70%),
+    radial-gradient(220px circle at 80% 18%, rgba(255, 185, 95, 0.18), transparent 65%),
+    rgba(0, 15, 30, 0.8);
+  border: 1px solid rgba(60, 74, 66, 0.5);
+  overflow: hidden;
+}
+.roof-sun-orb {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 55%, rgba(245, 158, 11, 0) 75%);
+  box-shadow: 0 0 36px rgba(255, 185, 95, 0.78);
+  pointer-events: none;
+  animation: sunPulse 4s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.roof-3d-deck {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 16px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px),
+    linear-gradient(155deg, #162c40 0%, #0d2438 55%, #061524 100%);
+  border: 2px solid rgba(78, 222, 163, 0.25);
+  transform-style: preserve-3d;
+  transform: rotateX(48deg) rotateZ(-22deg);
+  box-shadow:
+    -12px 26px 40px rgba(0, 0, 0, 0.78),
+    -4px 8px 0 #04101c,
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.55s var(--ease);
+}
+.roof-3d-stage.top-view .roof-3d-deck {
+  transform: rotateX(10deg) rotateZ(0deg);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.68);
+}
+
+.roof-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  transform-style: preserve-3d;
+}
+.roof-slot {
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  border: 1px solid rgba(134, 148, 138, 0.24);
+  background: rgba(5, 29, 49, 0.55);
+  transform: translateZ(0px) scale(0.94);
+  opacity: 0.42;
+  transition: transform 0.34s var(--ease), opacity 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.roof-slot.active {
+  opacity: 1;
+  transform: translateZ(12px) scale(1);
+  border-color: var(--solar-mint);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 30%, rgba(111, 251, 190, 0.24) 30% 34%),
+    repeating-linear-gradient(0deg, transparent 0 22%, rgba(111, 251, 190, 0.18) 22% 25%),
+    linear-gradient(155deg, #10b981, #0b5d44 45%, #07263d 100%);
+  box-shadow:
+    0 0 16px rgba(78, 222, 163, 0.45),
+    inset 0 0 8px rgba(255, 185, 95, 0.32),
+    0 6px 12px rgba(0, 0, 0, 0.48);
+}
+
+.roof-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: #bbcabf;
+}
+.roof-caption strong {
+  color: #ffffff;
+}
+
+/* Energy Flow Bar */
+.energy-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(0, 15, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.flow-node {
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.flow-node.active {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(78, 222, 163, 0.46);
+}
+.flow-node.inactive {
+  opacity: 0.34;
+}
+.flow-node b {
+  display: block;
+  font-size: 0.73rem;
+  color: #ffffff;
+}
+.flow-node span {
+  display: block;
+  font-size: 0.64rem;
+  color: #bbcabf;
+  margin-top: 2px;
+}
+
+/* ═══════════════ GROWTH CHART TOOLTIP & TOAST ═══════════════ */
+.chart .bar {
+  position: relative;
+}
+.chart .bar-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--solar-deep);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(78, 222, 163, 0.35);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease);
+  z-index: 5;
+}
+.chart .bar:hover .bar-tip,
+.chart .bar:focus-within .bar-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ifix-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 990;
+  background: var(--solar-deep);
+  color: #ecfdf5;
+  border: 1px solid rgba(78, 222, 163, 0.55);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s var(--ease);
+}
+.ifix-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ═══════════════ REDUCED MOTION & TOUCH SAFETY ═══════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-3d-stage,
+  .solar-rig,
+  .tilt-enabled,
+  .tilt-enabled .card-body,
+  .tilt-enabled .tag,
+  .tilt-enabled .num {
+    transform: none !important;
+  }
+  .solar-module::after,
+  .roof-sun-orb,
+  .hero .badge .dot {
+    animation: none !important;
+  }
+}
