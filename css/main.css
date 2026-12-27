@@ -453,3 +453,14 @@ html[data-theme="christmas"] .hero::after { background: linear-gradient(100deg,r
 .offer-benefit { font-size: 13.5px; font-weight: 700; color: #1c7a3f; margin: -4px 0 14px; }
 .offer-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .offer-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+/* ── 2027 New Year theme ───────────────────────────────────────────── */
+html[data-theme="newyear"] { --fest-bg: #0b1f3a; --fest-ink: #f6f1e3; --fest-accent: #e0b04a; }
+html[data-theme="newyear"] .festival-bar a { color: #e0b04a; }
+html[data-theme="newyear"] .offers-band { background: linear-gradient(180deg, rgba(4,14,30,.90) 0%, rgba(4,14,30,.95) 100%); }
+html[data-theme="newyear"] .offers-band h2 { color: #f6f1e3; }
+html[data-theme="newyear"] .offers-band .head p { color: #c9d5e6; }
+html[data-theme="newyear"] .offers-band .eyebrow { color: #e0b04a; }
+html[data-theme="newyear"] .hero::before { background-image: url('../images/theme/newyear-hero.jpg'); background-size: cover; background-position: center 45%; opacity: 1; }
+html[data-theme="newyear"] .hero::after { background: linear-gradient(100deg,rgba(4,10,22,.94) 0%,rgba(4,10,22,.66) 42%,rgba(4,10,22,.10) 100%), linear-gradient(0deg,rgba(4,10,22,.72) 0%,rgba(4,10,22,0) 30%); }
+@media (max-width: 720px) { html[data-theme="newyear"] .hero::before { background-image: url('../images/theme/newyear-hero-phone.jpg'); background-position: center 62%; } }
